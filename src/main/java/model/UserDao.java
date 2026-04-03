@@ -1,0 +1,51 @@
+package model;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+public class UserDao {
+
+	public int saveUser(Users us) {
+		int i = 0;
+		try (Connection con = ProductDao.getConnection();
+				PreparedStatement pst = con.prepareStatement(
+						"insert into user(name, username, password, roles, email) values (?, ?, ?, ?, ?)");) {
+			
+			pst.setString(1, us.getName());
+			pst.setString(2, us.getUsername());
+			pst.setString(3, us.getPassword());
+			pst.setString(4, us.getRoles());
+			pst.setString(5, us.getEmail());
+			
+			i = pst.executeUpdate();
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return i;
+	}
+	
+	public String getPassword(String username) {
+		String dbpass = null;
+		try (Connection con = ProductDao.getConnection();
+				PreparedStatement pst = con.prepareStatement(
+						"select password from user where username=?");) {
+			
+			pst.setString(1, username);
+
+			ResultSet rs = pst.executeQuery();
+			if(rs.next()) {
+				dbpass = rs.getString("password");
+			}
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		
+		return dbpass;
+	}
+	
+}
