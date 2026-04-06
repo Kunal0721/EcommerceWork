@@ -69,4 +69,14 @@
     <servlet-name>LogoutServlet</servlet-name>
     <url-pattern>/LogoutServlet</url-pattern>
   </servlet-mapping>
+  <servlet>
+    <description></description>
+    <display-name>ForgetPassowrdServlet</display-name>
+    <servlet-name>ForgetPassowrdServlet</servlet-name>
+    <servlet-class>controller.ForgetPassowrdServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>ForgetPassowrdServlet</servlet-name>
+    <url-pattern>/ForgetPassowrdServlet</url-pattern>
+  </servlet-mapping>
 </web-app>

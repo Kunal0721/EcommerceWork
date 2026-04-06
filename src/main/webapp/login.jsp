@@ -12,6 +12,8 @@
 	crossorigin="anonymous">
 </head>
 <body>
+
+<%@ include file="navbar.jsp" %>
 	<div class="container">
 		<div class="row justify-content-center align-items-center"
 			style="height: 90vh;">
@@ -31,7 +33,8 @@
 
 					<button type="submit" class="btn btn-primary">Submit</button>
 				</form>
-				<a href="signup" >signup</a>
+				<a href="signup" >signup</a> <br>
+				<a href="forget.jsp" > forget password ?</a>
 			</div>
 		</div>
 	</div>

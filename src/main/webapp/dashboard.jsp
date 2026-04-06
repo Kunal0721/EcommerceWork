@@ -1,3 +1,5 @@
+<%@page import="model.Users"%>
+<%@page import="model.UserDao"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 <%@ page session="false" %>
@@ -21,9 +23,20 @@
 			response.sendRedirect("login");
 			return ;
 		}	
+		response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+		
+		UserDao dao = new UserDao();
+		Users us = dao.getUserByUsername(username);
+		
 	%>
 		
+		<%@ include file="navbar.jsp" %>
+		
 		<h1>Welcome : <%= username %> </h1>
+		<h1>Name : <%= us.getName() %></h1>
+		<h1>Email : <%= us.getEmail() %></h1>
+		
+		
 		
 		<a href="logout" class="btn btn-primary" > logout </a>
 		

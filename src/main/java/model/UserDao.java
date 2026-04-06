@@ -12,12 +12,66 @@ public class UserDao {
 		try (Connection con = ProductDao.getConnection();
 				PreparedStatement pst = con.prepareStatement(
 						"insert into user(name, username, password, roles, email) values (?, ?, ?, ?, ?)");) {
-			
+
 			pst.setString(1, us.getName());
 			pst.setString(2, us.getUsername());
 			pst.setString(3, us.getPassword());
 			pst.setString(4, us.getRoles());
 			pst.setString(5, us.getEmail());
+
+			i = pst.executeUpdate();
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return i;
+	}
+
+	public Users getUserByUsername(String username) {
+		Users us = null;
+		try (Connection con = ProductDao.getConnection();
+				PreparedStatement pst = con.prepareStatement("select * from user where username = ?");) {
+			pst.setString(1, username);
+
+			ResultSet rs = pst.executeQuery();
+			while (rs.next()) {
+				us = new Users(rs.getInt("id"), rs.getString("name"), rs.getString("username"), rs.getString("email"));
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return us;
+	}
+
+	public String getPassword(String username) {
+		String dbpass = null;
+		try (Connection con = ProductDao.getConnection();
+				PreparedStatement pst = con.prepareStatement("select password from user where username=?");) {
+
+			pst.setString(1, username);
+
+			ResultSet rs = pst.executeQuery();
+			if (rs.next()) {
+				dbpass = rs.getString("password");
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return dbpass;
+	}
+
+	public int updatePassword(String email, String hashed) {
+		int i = 0;
+		try (Connection con = ProductDao.getConnection();
+				PreparedStatement pst = con.prepareStatement(
+						"update user set password = ? where email = ?");) {
+
+			pst.setString(1, hashed);
+			pst.setString(2, email);
 			
 			i = pst.executeUpdate();
 
@@ -27,25 +81,5 @@ public class UserDao {
 
 		return i;
 	}
-	
-	public String getPassword(String username) {
-		String dbpass = null;
-		try (Connection con = ProductDao.getConnection();
-				PreparedStatement pst = con.prepareStatement(
-						"select password from user where username=?");) {
-			
-			pst.setString(1, username);
 
-			ResultSet rs = pst.executeQuery();
-			if(rs.next()) {
-				dbpass = rs.getString("password");
-			}
-			
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
-		
-		return dbpass;
-	}
-	
 }

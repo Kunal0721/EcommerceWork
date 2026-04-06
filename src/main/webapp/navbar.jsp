@@ -12,6 +12,7 @@
 	crossorigin="anonymous">
 </head>
 <body>
+
 	<nav class="navbar navbar-expand-lg bg-body-tertiary">
 		<div class="container">
 			<a class="navbar-brand" href="#">Ecommerce</a>

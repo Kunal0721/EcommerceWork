@@ -21,6 +21,7 @@
 		response.sendRedirect("login");
 		return;
 	}
+	response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
 	%>
 	<%@ include file="navbar.jsp"%>
 
