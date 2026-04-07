@@ -79,4 +79,24 @@
     <servlet-name>ForgetPassowrdServlet</servlet-name>
     <url-pattern>/ForgetPassowrdServlet</url-pattern>
   </servlet-mapping>
+  <servlet>
+    <description></description>
+    <display-name>OtpServlet</display-name>
+    <servlet-name>OtpServlet</servlet-name>
+    <servlet-class>controller.OtpServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>OtpServlet</servlet-name>
+    <url-pattern>/OtpServlet</url-pattern>
+  </servlet-mapping>
+  <servlet>
+    <description></description>
+    <display-name>UpdatePasswordUsingOTP</display-name>
+    <servlet-name>UpdatePasswordUsingOTP</servlet-name>
+    <servlet-class>controller.UpdatePasswordUsingOTP</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdatePasswordUsingOTP</servlet-name>
+    <url-pattern>/UpdatePasswordUsingOTP</url-pattern>
+  </servlet-mapping>
 </web-app>

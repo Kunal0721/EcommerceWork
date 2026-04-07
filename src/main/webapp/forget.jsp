@@ -20,19 +20,16 @@
 			style="height: 90vh;">
 			<div class="col-6 p-4 shadow">
 				<h1>Update Password</h1>
-				<form action="forget" method="post">
+				<form action="otp" method="post">
 
 					<div class="mb-3">
 						<input type="email" name="email" class="form-control"
 							placeholder="Enter email">
 					</div>
-					<div class="mb-3">
-						<input type="password" name="password" class="form-control"
-							placeholder="Enter Password">
-					</div>
+				
 
 
-					<button type="submit" class="btn btn-primary">update password</button>
+					<button type="submit" class="btn btn-primary">send otp</button>
 				</form>
 				<a href="signup" >signup</a>
 			</div>

@@ -16,5 +16,8 @@
 	<classpathentry kind="lib" path="C:/Users/DELL/Downloads/lombok-1.18.42 (3).jar"/>
 	<classpathentry kind="lib" path="C:/Users/DELL/Downloads/mysql-connector-j-8.3.0.jar"/>
 	<classpathentry kind="lib" path="C:/Users/DELL/Downloads/jbcrypt-0.4 (4).jar"/>
+	<classpathentry kind="lib" path="D:/java jar/jakarta.activation-2.0.1.jar"/>
+	<classpathentry kind="lib" path="D:/java jar/jakarta.activation-api-2.0.1.jar"/>
+	<classpathentry kind="lib" path="D:/java jar/jakarta.mail-2.0.1.jar"/>
 	<classpathentry kind="output" path="build/classes"/>
 </classpath>

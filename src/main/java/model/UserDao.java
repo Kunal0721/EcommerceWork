@@ -81,5 +81,42 @@ public class UserDao {
 
 		return i;
 	}
+	
+	public int updatePassword(String email, String hashed, String otp) {
+		int i = 0;
+		try (Connection con = ProductDao.getConnection();
+				PreparedStatement pst = con.prepareStatement(
+						"update user set password =? where email=? and otp=?");) {
+
+			pst.setString(1, hashed);
+			pst.setString(2, email);
+			pst.setString(3, otp);
+			
+			i = pst.executeUpdate();
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return i;
+	}
+
+	public int storeOtp(String email, String otp) {
+		int i = 0;
+		try (Connection con = ProductDao.getConnection();
+				PreparedStatement pst = con.prepareStatement(
+						"update user set otp = ? where email = ?");) {
+
+			pst.setString(1, otp);
+			pst.setString(2, email);
+			
+			i = pst.executeUpdate();
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return i;
+	}
 
 }
